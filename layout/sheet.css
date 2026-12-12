@@ -142,9 +142,6 @@ body.preview {
   font-size: 11px;
   text-align: right;
 }
-:root:not([data-style-ready]) [data-preset="slowstyle"] .reading {
-  visibility: hidden;
-}
 @media (max-width: 560px) {
   .masthead small {
     display: block;

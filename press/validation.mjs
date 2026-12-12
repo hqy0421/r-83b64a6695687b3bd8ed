@@ -2,8 +2,8 @@ export function clonePlain(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
-export function proofId(edition) {
-  return `sheet-${edition}`;
+export function proofId(edition, token = '') {
+  return [`sheet-${edition}`, token].filter(Boolean).join('-');
 }
 
 export function problem(message, status = 400) {

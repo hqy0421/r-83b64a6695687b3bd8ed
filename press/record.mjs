@@ -1,6 +1,7 @@
 import { clonePlain, proofId } from './validation.mjs';
 import { editionCopy, editions, papers } from '../profiles/catalog.mjs';
 import { placementPlan, profile, recipeLabel } from '../profiles/plans.mjs';
+import { buildLayoutRecord } from './layout-record.mjs';
 
 function labeledTime(milliseconds) {
   return Number.isFinite(milliseconds) ? Math.max(0, Math.round(milliseconds)) : null;
@@ -89,7 +90,7 @@ export function createProof({ run, trace, savedAt = new Date().toISOString() }) 
   const recipe = run.recipe;
   const delivery = run.lanes.snapshot();
   return clonePlain({
-    id: proofId(recipe.edition),
+    id: proofId(recipe.edition, run.token),
     savedAt,
     token: run.token,
     edition: recipe.edition,
@@ -105,6 +106,7 @@ export function createProof({ run, trace, savedAt = new Date().toISOString() }) 
     composition: archiveCopy(run, trace),
     placements: archivePlacements(recipe),
     resources: archiveResources(trace, delivery),
+    layout: buildLayoutRecord(trace),
     geometry: trace.geometry
   });
 }

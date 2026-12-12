@@ -100,7 +100,7 @@ export function ledgerTable(ledger) {
 export function layoutTable(sample) {
   return {
     label: '预览版面记录',
-    columns: ['观测', '纸幅', '正式样式', '标题', '导语', '主图占位', '主图原始尺寸', '核定稿'],
+    columns: ['观测', '纸幅', '正式样式', '标题', '短导语', '首段', '主图占位', '主图原始尺寸', '核定稿'],
     rows: (sample?.samples ?? []).map(row => {
       const geometry = row.geometry;
       const image = geometry.hero;
@@ -109,6 +109,7 @@ export function layoutTable(sample) {
         `${geometry.width} × ${geometry.height}`,
         row.styleReady ? '已用' : '等待',
         layoutText(geometry.headline),
+        layoutText(geometry.deck),
         layoutText(geometry.lead),
         boxSize(image?.box),
         image?.naturalWidth ? `${image.naturalWidth} × ${image.naturalHeight}` : '等待',
